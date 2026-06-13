@@ -1,0 +1,6 @@
+{
+  "name": "Dulce Limón",
+  "description": "Catálogo inteligente y armador de pedidos personalizado de Dulce Limón, pastelería artesanal tradicional y fitness en Godoy Cruz, Mendoza.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
