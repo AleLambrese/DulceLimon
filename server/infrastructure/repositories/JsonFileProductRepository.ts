@@ -15,7 +15,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['9cm', '12cm', '16cm', '18cm', '20cm', '25cm', '28cm'],
       prices: [16000, 25000, 38000, 52000, 63000, 70000, 78000],
-      image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'choco_oreo_doble',
@@ -25,7 +25,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['9cm', '12cm', '16cm', '18cm', '20cm', '25cm', '28cm'],
       prices: [16000, 25000, 38000, 52000, 63000, 70000, 78000],
-      image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'torta_oreo_chocotorta_florky',
@@ -35,7 +35,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['9cm', '12cm', '16cm', '18cm', '20cm', '25cm', '28cm'],
       prices: [16000, 25000, 38000, 52000, 63000, 70000, 78000],
-      image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13636?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'chocotorta_doble',
@@ -45,7 +45,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['9cm', '12cm', '16cm', '18cm', '20cm', '25cm', '28cm'],
       prices: [16000, 25000, 38000, 52000, 63000, 70000, 78000],
-      image: 'https://images.unsplash.com/photo-1511018556340-d16986a1c194?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'tiramisu_helado',
@@ -55,7 +55,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['9cm', '12cm', '16cm', '18cm', '20cm', '25cm', '28cm'],
       prices: [16000, 25000, 35000, 42000, 48000, 58000, 68000],
-      image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'torta_matilda',
@@ -65,7 +65,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['9cm', '12cm', '16cm', '18cm', '20cm', '25cm', '28cm'],
       prices: [16000, 25000, 38000, 52000, 63000, 70000, 78000],
-      image: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'edicion_especial_cheesecake',
@@ -75,7 +75,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['16cm', '18cm', '20cm', '25cm', '28cm'],
       prices: [40000, 52000, 63000, 70000, 78000],
-      image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'edicion_especial_key_lemon',
@@ -85,7 +85,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['16cm', '18cm', '20cm', '25cm', '28cm'],
       prices: [40000, 52000, 63000, 70000, 78000],
-      image: 'https://images.unsplash.com/photo-1524351199679-46cddf530c04?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'tarta_lemon_pie',
@@ -95,7 +95,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['16cm', '18cm', '20cm', '25cm', '26cm', '28cm'],
       prices: [30000, 38000, 45000, 50000, 55000, 60000],
-      image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'tarta_frutilla',
@@ -105,7 +105,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['16cm', '18cm', '20cm', '25cm', '26cm', '28cm'],
       prices: [30000, 38000, 45000, 50000, 55000, 60000],
-      image: 'https://images.unsplash.com/photo-1464305795204-6f5bdf7f8241?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'tarta_durazno',
@@ -115,7 +115,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['16cm', '18cm', '20cm', '25cm', '26cm', '28cm'],
       prices: [30000, 38000, 45000, 50000, 55000, 60000],
-      image: 'https://images.unsplash.com/photo-1612203985729-e0728426fc55?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'tarta_banana_split',
@@ -125,7 +125,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['16cm', '18cm', '20cm', '25cm', '26cm', '28cm'],
       prices: [30000, 38000, 45000, 50000, 55000, 60000],
-      image: 'https://images.unsplash.com/photo-1504473089979-b1c4993a96ef?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'tarta_cabsha',
@@ -135,7 +135,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['16cm', '18cm', '20cm', '25cm', '26cm', '28cm'],
       prices: [30000, 38000, 45000, 50000, 55000, 60000],
-      image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'pasta_frola',
@@ -147,7 +147,7 @@ export class JsonFileProductRepository implements IProductRepository {
       prices: [28000, 36000, 42000, 45000, 50000, 57000],
       optionsLabel: 'Sabor de Dulce',
       options: ['Dulce de Membrillo', 'Dulce de Batata', 'Dulce de Leche (+ $1500)'],
-      image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'tarta_coco_ddl',
@@ -157,7 +157,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['16cm', '18cm', '20cm', '25cm', '26cm', '28cm'],
       prices: [30000, 38000, 45000, 50000, 55000, 60000],
-      image: 'https://images.unsplash.com/photo-1508737804141-4c3b688e2546?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'tarta_cabsha_frutal',
@@ -167,7 +167,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['16cm', '18cm', '20cm', '25cm', '26cm', '28cm'],
       prices: [30000, 38000, 45000, 50000, 55000, 60000],
-      image: 'https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'alfajores_sablee',
@@ -180,7 +180,7 @@ export class JsonFileProductRepository implements IProductRepository {
       optionsLabel: 'Variedad de Masa',
       options: ['Masa de Naranja', 'Masa de Cacao', 'Surtidos'],
       minimumQuantity: 1,
-      image: 'https://images.unsplash.com/photo-1558961313-7f8a9e55da16?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'alfajores_oreo',
@@ -190,7 +190,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['6 Unidades Clásicos', '6 Unidades Temáticos (Diseños/Colores)'],
       prices: [9000, 12000],
-      image: 'https://images.unsplash.com/photo-1548364538-60b952c308b9?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'alfajores_maicena',
@@ -201,7 +201,7 @@ export class JsonFileProductRepository implements IProductRepository {
       sizes: ['Docena (Chicos 4.5cm)', 'Docena (Medios 5.5cm)', 'Docena (Grandes 6.5cm)'],
       prices: [11000, 13200, 15600],
       minimumQuantity: 1,
-      image: 'https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'number_letter_cake',
@@ -211,7 +211,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       onDemandOnly: true,
       priceText: 'Desde $35000 (Consultar diseño por WhatsApp)',
-      image: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'conitos_artesanales',
@@ -223,7 +223,7 @@ export class JsonFileProductRepository implements IProductRepository {
       prices: [9600],
       optionsLabel: 'Base y Cobertura',
       options: ['Base de Oreo + Choc Negro', 'Base Sablée + Choc Negro', 'Base Sablée + Choc Blanco', 'Surtido x6'],
-      image: 'https://images.unsplash.com/photo-1510130387422-82beb289a247?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'mini_tartaletas',
@@ -240,7 +240,7 @@ export class JsonFileProductRepository implements IProductRepository {
         'Pastafrola membrillo / Coco con DDL',
         'Surtido Pastelero Completo'
       ],
-      image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'desayuno_clasico',
@@ -250,7 +250,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: false,
       sizes: ['Caja Desayuno Clásico completo'],
       prices: [28000],
-      image: 'https://images.unsplash.com/photo-1558961313-7f8a9e55da16?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'tarta_fit_manzana',
@@ -260,7 +260,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: true,
       sizes: ['16cm (Chica)', '20cm (Mediana)', '25cm (Grande)'],
       prices: [25000, 34000, 44000],
-      image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'cheesecake_fit_rojos',
@@ -270,7 +270,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: true,
       sizes: ['16cm (Chica)', '20cm (Mediana)'],
       prices: [29000, 39000],
-      image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     },
     {
       id: 'alfajores_fit_maicena_algarroba',
@@ -280,7 +280,7 @@ export class JsonFileProductRepository implements IProductRepository {
       isFitness: true,
       sizes: ['Caja x6 Unidades Fit'],
       prices: [10800],
-      image: 'https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&q=80&w=600'
+      image: '/product-images/torta_florky_cake_1780462121889.png'
     }
   ];
 

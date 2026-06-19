@@ -67,7 +67,7 @@ export default function ProductCard({ product, onAddToCart, settings }: ProductC
         {/* Product Visual Container */}
         <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-rose-50 border border-rose-100/20">
           <img
-            src={product.image || 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600'}
+            src={product.image || '/product-images/torta_florky_cake_1780462121889.png'}
             alt={product.name}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             referrerPolicy="no-referrer"

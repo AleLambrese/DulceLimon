@@ -25,7 +25,7 @@ export class CreateProductUseCase {
       sizes: Array.isArray(productData.sizes) ? productData.sizes : undefined,
       prices: Array.isArray(productData.prices) ? productData.prices.map(Number) : undefined,
       priceText: productData.priceText || undefined,
-      image: productData.image || 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600',
+      image: productData.image || '/product-images/torta_florky_cake_1780462121889.png',
       optionsLabel: productData.optionsLabel || undefined,
       options: Array.isArray(productData.options) ? productData.options : undefined,
       minimumQuantity: productData.minimumQuantity ? Number(productData.minimumQuantity) : undefined

@@ -301,15 +301,6 @@ export default function AdminPanel({
     }
   };
 
-  const handleImageFile = (file?: File) => {
-    if (!file || !editingProduct) return;
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setEditingProduct({ ...editingProduct, image: reader.result as string });
-    };
-    reader.readAsDataURL(file);
-  };
-
   if (!isOpen) return null;
 
   return (
@@ -454,8 +445,10 @@ export default function AdminPanel({
                         </div>
                         <Textarea label="Opciones (una por linea)" value={productOptions} onChange={setProductOptions} />
                         <Input label="Texto de precio manual" value={editingProduct.priceText || ''} onChange={(value) => setEditingProduct({ ...editingProduct, priceText: value })} />
-                        <Input label="Imagen URL o base64" value={editingProduct.image || ''} onChange={(value) => setEditingProduct({ ...editingProduct, image: value })} />
-                        <input type="file" accept="image/*" onChange={(e) => handleImageFile(e.target.files?.[0])} className="text-xs" />
+                        <Input label="Imagen URL o ruta publica" value={editingProduct.image || ''} onChange={(value) => setEditingProduct({ ...editingProduct, image: value })} />
+                        <p className="text-[11px] text-slate-500">
+                          Usar una URL de Supabase Storage, Cloudinary o una ruta como /product-images/archivo.png.
+                        </p>
                         <label className="flex items-center gap-2 text-xs font-semibold text-slate-600">
                           <input
                             type="checkbox"

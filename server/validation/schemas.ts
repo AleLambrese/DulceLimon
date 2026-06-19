@@ -29,7 +29,13 @@ const productBaseSchema = z.object({
   sizes: stringArray,
   prices: priceArray,
   priceText: optionalString,
-  image: z.string().trim().max(2_000_000).optional().nullable(),
+  image: z
+    .string()
+    .trim()
+    .max(2_000, 'La imagen debe ser una URL o ruta publica, no base64.')
+    .refine((value) => !value || !value.startsWith('data:'), 'No se aceptan imagenes base64. Usar Supabase Storage, Cloudinary o /product-images/.')
+    .optional()
+    .nullable(),
   optionsLabel: optionalString,
   options: stringArray,
   minimumQuantity: z.coerce.number().int().positive().optional().nullable(),

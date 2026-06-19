@@ -83,9 +83,30 @@ npm run build
 npm run qa
 ```
 
+Para una prueba manual antes de publicar:
+
+- Probar login admin.
+- Crear, editar y borrar un producto temporal.
+- Editar textos de landing y restaurarlos.
+- Revisar checkout en desktop y mobile.
+- Verificar que las imagenes cargan desde `/product-images/`, Supabase Storage o Cloudinary.
+
+## Imagenes
+
+Los productos actuales usan rutas locales versionadas en `public/product-images`. Para operar el negocio real conviene subir fotos propias a Supabase Storage o Cloudinary y guardar en `products.image` solamente la URL publica. El backend rechaza `data:image/...` para evitar base64 en la base de datos.
+
+## Supabase produccion
+
+Checklist recomendado:
+
+- Activar backups automaticos del proyecto o configurar dumps programados si el plan no los incluye.
+- Guardar `DATABASE_URL`, `JWT_SECRET`, `ADMIN_EMAIL` y `ADMIN_PASSWORD` como variables del hosting, nunca en Git.
+- Usar una password admin definitiva y rotarla si fue compartida durante desarrollo.
+- Confirmar que las migraciones Prisma esten aplicadas antes del primer deploy.
+- Si se usa Supabase Storage, crear un bucket publico para imagenes de productos o servirlas mediante URLs firmadas segun necesidad.
+
 ## Notas de produccion pendientes
 
-- Subir imagenes a Cloudinary o Supabase Storage en lugar de guardar base64.
 - Agregar tests unitarios/integracion/E2E.
 - Migrar `package.json#prisma` a `prisma.config.ts` antes de Prisma 7.
 - Actualizar Node a `20.19+` o `22.12+`.
