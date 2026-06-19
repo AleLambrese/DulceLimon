@@ -1,0 +1,27 @@
+[
+  {
+    "id": "tortas_heladas",
+    "name": "Tortas Heladas",
+    "description": "Nuestras icónicas tortas con helado y rellenos ultra cremosos"
+  },
+  {
+    "id": "tartas",
+    "name": "Tartas Clásicas",
+    "description": "Clásicos tradicionales mendozinos con frutas, cremas y dulce de leche"
+  },
+  {
+    "id": "alfajores_golosinas",
+    "name": "Alfajores y Golosinas",
+    "description": "Alfajores artesanales de maicena, sablée, conitos de dulce de leche y cookies"
+  },
+  {
+    "id": "desayunos_personalizados",
+    "name": "Desayunos Especiales",
+    "description": "Cajas de obsequio dulce completas y personalizadas"
+  },
+  {
+    "id": "linea_fitness",
+    "name": "Línea Fitness",
+    "description": "Postres saludables equilibrados sin azúcar refinada y altos en fibra"
+  }
+]

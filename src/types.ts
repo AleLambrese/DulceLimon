@@ -88,3 +88,12 @@ export interface LandingTexts {
   storyParagraph3: string;
   storyParagraph4: string;
 }
+
+export interface BusinessSettings {
+  brandName: string;
+  whatsappNumber: string;
+  instagramUrl?: string | null;
+  instagramUser?: string | null;
+  address?: string | null;
+  deliveryNotice?: string | null;
+}

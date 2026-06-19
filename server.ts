@@ -1,59 +1,109 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'path';
+import cookieParser from 'cookie-parser';
 import { createServer as createViteServer } from 'vite';
 import { DependencyContainer } from './server/infrastructure/DependencyContainer';
+import { AdminAuthService } from './server/infrastructure/auth/AdminAuthService';
+import { prisma } from './server/infrastructure/prismaClient';
+import {
+  businessSettingsSchema,
+  categoryCreateSchema,
+  categoryUpdateSchema,
+  landingTextsSchema,
+  loginSchema,
+  productSchema,
+  productUpdateSchema,
+} from './server/validation/schemas';
 
-const PORT = 3000;
-const ADMIN_PIN = '1234'; // Default PIN code for management
+const PORT = Number(process.env.PORT || 3000);
+const SESSION_COOKIE = 'dulce_limon_admin';
+const isProductionRuntime =
+  process.env.NODE_ENV === 'production' || Boolean(process.argv[1]?.includes(`${path.sep}dist${path.sep}`));
 
 async function startServer() {
   const app = express();
   const container = DependencyContainer.getInstance();
+  const authService = new AdminAuthService(process.env.DATABASE_URL ? prisma : null);
 
-  // Basic Middlewares
-  app.use(express.json({ limit: '10mb' })); // Allows base64 image uploads up to 10MB
+  app.use(express.json({ limit: '10mb' }));
+  app.use(cookieParser());
 
-  // Custom CORS middleware to allow cross-origin requests
   app.use((req, res, next) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
+    const requestOrigin = req.headers.origin;
+    const allowedOrigin = process.env.FRONTEND_ORIGIN || requestOrigin || '';
+    if (allowedOrigin) {
+      res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+      res.setHeader('Vary', 'Origin');
+    }
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-admin-pin');
-    
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+
     if (req.method === 'OPTIONS') {
       res.sendStatus(200);
-    } else {
-      next();
+      return;
     }
+    next();
   });
 
-  // Authentication Middleware for Write Endpoints
   const adminAuth = (req: express.Request, res: express.Response, next: express.NextFunction) => {
-    const pin = req.headers['x-admin-pin'] as string;
-    if (pin === ADMIN_PIN) {
+    const bearer = req.headers.authorization?.replace(/^Bearer\s+/i, '');
+    const token = req.cookies?.[SESSION_COOKIE] || bearer;
+    if (!token) {
+      res.status(401).json({ error: 'No autorizado. Inicia sesion como administrador.' });
+      return;
+    }
+
+    try {
+      (req as any).admin = authService.verifyToken(token);
       next();
-    } else {
-      res.status(401).json({ error: 'No autorizado. PIN incorrecto.' });
+    } catch {
+      res.status(401).json({ error: 'Sesion invalida o expirada.' });
     }
   };
 
-  // --- API ROUTES FIRST (Clean Architecture Controllers) ---
+  const setSessionCookie = (res: express.Response, token: string) => {
+    res.cookie(SESSION_COOKIE, token, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 8 * 60 * 60 * 1000,
+      path: '/',
+    });
+  };
 
-  // Health check and environment telemetry info
+  const parseBody = <T>(schema: { parse: (value: unknown) => T }, body: unknown): T => schema.parse(body);
+
   app.get('/api/health', (req, res) => {
-    res.json({ status: 'healthy', adminEnabled: true, architecture: 'Clean Architecture' });
+    res.json({
+      status: 'healthy',
+      adminEnabled: true,
+      architecture: 'Clean Architecture',
+      persistence: process.env.DATABASE_URL ? 'postgresql' : 'json-development-fallback',
+    });
   });
 
-  // Verify PIN
-  app.post('/api/auth/verify', (req, res) => {
-    const { pin } = req.body;
-    if (pin === ADMIN_PIN) {
-      res.json({ success: true, message: 'Autenticado' });
-    } else {
-      res.status(400).json({ success: false, error: 'Código PIN inválido' });
+  app.post('/api/auth/login', async (req, res) => {
+    try {
+      const credentials = parseBody(loginSchema, req.body);
+      const { token, admin } = await authService.login(credentials.email, credentials.password);
+      setSessionCookie(res, token);
+      res.json({ success: true, admin });
+    } catch (err: any) {
+      res.status(401).json({ success: false, error: err.message || 'Credenciales invalidas.' });
     }
   });
 
-  // Landing Page Texts Router/Controllers
+  app.post('/api/auth/logout', (req, res) => {
+    res.clearCookie(SESSION_COOKIE, { path: '/' });
+    res.json({ success: true });
+  });
+
+  app.get('/api/auth/me', adminAuth, (req, res) => {
+    res.json({ admin: (req as any).admin });
+  });
+
   app.get('/api/landing-texts', async (req, res) => {
     try {
       const texts = await container.getLandingTextsUseCase.execute();
@@ -65,7 +115,7 @@ async function startServer() {
 
   app.put('/api/landing-texts', adminAuth, async (req, res) => {
     try {
-      const texts = req.body;
+      const texts = parseBody(landingTextsSchema, req.body);
       const updated = await container.updateLandingTextsUseCase.execute(texts);
       res.json({ success: true, message: 'Textos de la landing guardados correctamente.', data: updated });
     } catch (err: any) {
@@ -73,7 +123,25 @@ async function startServer() {
     }
   });
 
-  // Categories Router/Controllers
+  app.get('/api/settings', async (req, res) => {
+    try {
+      const settings = await container.getBusinessSettingsUseCase.execute();
+      res.json(settings);
+    } catch (err: any) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  app.put('/api/settings', adminAuth, async (req, res) => {
+    try {
+      const settings = parseBody(businessSettingsSchema, req.body);
+      const updated = await container.updateBusinessSettingsUseCase.execute(settings);
+      res.json({ success: true, data: updated });
+    } catch (err: any) {
+      res.status(400).json({ error: err.message });
+    }
+  });
+
   app.get('/api/categories', async (req, res) => {
     try {
       const categories = await container.getCategoriesUseCase.execute();
@@ -85,7 +153,7 @@ async function startServer() {
 
   app.post('/api/categories', adminAuth, async (req, res) => {
     try {
-      const { name, description } = req.body;
+      const { name, description } = parseBody(categoryCreateSchema, req.body);
       const category = await container.createCategoryUseCase.execute(name, description);
       res.status(201).json(category);
     } catch (err: any) {
@@ -96,7 +164,7 @@ async function startServer() {
   app.put('/api/categories/:id', adminAuth, async (req, res) => {
     try {
       const { id } = req.params;
-      const { name, description } = req.body;
+      const { name, description } = parseBody(categoryUpdateSchema, req.body);
       const updated = await container.updateCategoryUseCase.execute(id, name, description);
       res.json(updated);
     } catch (err: any) {
@@ -108,13 +176,12 @@ async function startServer() {
     try {
       const { id } = req.params;
       await container.deleteCategoryUseCase.execute(id);
-      res.json({ success: true, message: 'Categoría eliminada' });
+      res.json({ success: true, message: 'Categoria eliminada' });
     } catch (err: any) {
       res.status(404).json({ error: err.message });
     }
   });
 
-  // Products Router/Controllers
   app.get('/api/products', async (req, res) => {
     try {
       const products = await container.getProductsUseCase.execute();
@@ -126,7 +193,8 @@ async function startServer() {
 
   app.post('/api/products', adminAuth, async (req, res) => {
     try {
-      const product = await container.createProductUseCase.execute(req.body);
+      const payload = parseBody(productSchema, req.body);
+      const product = await container.createProductUseCase.execute(payload);
       res.status(201).json(product);
     } catch (err: any) {
       res.status(400).json({ error: err.message });
@@ -136,10 +204,11 @@ async function startServer() {
   app.put('/api/products/:id', adminAuth, async (req, res) => {
     try {
       const { id } = req.params;
-      const updated = await container.updateProductUseCase.execute(id, req.body);
+      const payload = parseBody(productUpdateSchema, req.body);
+      const updated = await container.updateProductUseCase.execute(id, payload);
       res.json(updated);
     } catch (err: any) {
-      res.status(err.message.includes('catálogo') ? 404 : 400).json({ error: err.message });
+      res.status(err.message.includes('catalogo') ? 404 : 400).json({ error: err.message });
     }
   });
 
@@ -153,17 +222,13 @@ async function startServer() {
     }
   });
 
-  // --- VITE AND FRONTEND ROUTING ---
-
-  if (process.env.NODE_ENV !== 'production') {
-    // Development server using Vite middleware
+  if (!isProductionRuntime) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   } else {
-    // Production serving static files
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
     app.get('*', (req, res) => {
@@ -172,7 +237,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`[Full-stack Clean Arch] Servidor corriendo en http://localhost:${PORT}`);
+    console.log(`[Dulce Limon] Servidor corriendo en http://localhost:${PORT}`);
   });
 }
 

@@ -17,6 +17,20 @@
   }
 }
 
+@layer components {
+  .Field {
+    @apply w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#ff0063];
+  }
+
+  .FieldLabel {
+    @apply text-[10px] font-bold text-slate-500 uppercase tracking-wide;
+  }
+
+  .IconButton {
+    @apply w-8 h-8 rounded-lg flex items-center justify-center transition hover:opacity-90;
+  }
+}
+
 /* Custom scrollbars to keep catalog navigating feeling fast and smooth */
 ::-webkit-scrollbar {
   width: 8px;

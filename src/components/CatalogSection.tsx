@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Product, CartItem, Category } from '../types';
+import { Product, CartItem, Category, BusinessSettings } from '../types';
 import ProductCard from './ProductCard';
 import { Search, Sparkles, SlidersHorizontal, Leaf, IceCream, Cake, Gift, Candy, Flame } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -10,6 +10,7 @@ interface CatalogSectionProps {
   onAddToCart: (item: Omit<CartItem, 'id'>) => void;
   isFitnessOnly: boolean;
   onSetFitnessOnly: (fit: boolean) => void;
+  settings: BusinessSettings;
 }
 
 // Map icons dynamically
@@ -35,7 +36,8 @@ export default function CatalogSection({
   categories, 
   onAddToCart, 
   isFitnessOnly, 
-  onSetFitnessOnly 
+  onSetFitnessOnly,
+  settings
 }: CatalogSectionProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState<string | 'all'>('all');
@@ -189,7 +191,7 @@ export default function CatalogSection({
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} />
+            <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} settings={settings} />
           ))}
         </div>
       )}

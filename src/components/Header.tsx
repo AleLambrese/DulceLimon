@@ -1,4 +1,5 @@
 import React from 'react';
+import { BusinessSettings } from '../types';
 import { Heart, BookOpen, Clock, MapPin, Leaf } from 'lucide-react';
 import Logo from './Logo';
 
@@ -11,6 +12,7 @@ interface HeaderProps {
   onToggleFitnessMode: () => void;
   onOpenStory: () => void;
   onOpenAdmin: () => void;
+  settings: BusinessSettings;
 }
 
 export default function Header({
@@ -21,7 +23,8 @@ export default function Header({
   isFitnessMode,
   onToggleFitnessMode,
   onOpenStory,
-  onOpenAdmin
+  onOpenAdmin,
+  settings
 }: HeaderProps) {
   return (
     <>
@@ -38,7 +41,7 @@ export default function Header({
           </span>
           <span className="flex items-center justify-center gap-1 text-[11px] sm:text-xs">
             <Heart className="w-3.5 h-3.5 text-[#dfff3d] fill-[#dfff3d]" />
-            WhatsApp: 2615332771
+            WhatsApp: {settings.whatsappNumber.replace(/^549/, '')}
           </span>
         </div>
       </div>

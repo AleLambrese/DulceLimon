@@ -6,7 +6,7 @@ import CustomCakeBuilder from './components/CustomCakeBuilder';
 import OrderCart from './components/OrderCart';
 import Logo from './components/Logo';
 import AdminPanel from './components/AdminPanel';
-import { Category, Product, CartItem, CustomCakeOrder, LandingTexts } from './types';
+import { Category, Product, CartItem, CustomCakeOrder, LandingTexts, BusinessSettings } from './types';
 import { API_BASE } from './config';
 import { 
   Instagram, MessageCircle, Heart, Star, MapPin, Sparkles, 
@@ -18,6 +18,7 @@ export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [landingTexts, setLandingTexts] = useState<LandingTexts | null>(null);
+  const [businessSettings, setBusinessSettings] = useState<BusinessSettings | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
 
@@ -29,18 +30,21 @@ export default function App() {
   // Background Data Hydrator
   const refreshData = async () => {
     try {
-      const [resProd, resCat, resTexts] = await Promise.all([
+      const [resProd, resCat, resTexts, resSettings] = await Promise.all([
         fetch(`${API_BASE}/api/products`),
         fetch(`${API_BASE}/api/categories`),
-        fetch(`${API_BASE}/api/landing-texts`)
+        fetch(`${API_BASE}/api/landing-texts`),
+        fetch(`${API_BASE}/api/settings`)
       ]);
-      if (resProd.ok && resCat.ok && resTexts.ok) {
+      if (resProd.ok && resCat.ok && resTexts.ok && resSettings.ok) {
         const dataProd = await resProd.json();
         const dataCat = await resCat.json();
         const dataTexts = await resTexts.json();
+        const dataSettings = await resSettings.json();
         setProducts(dataProd);
         setCategories(dataCat);
         setLandingTexts(dataTexts);
+        setBusinessSettings(dataSettings);
       } else {
         console.error('No se pudo hidratar los datos de pastelería.');
       }
@@ -192,6 +196,15 @@ export default function App() {
   };
 
   const t = landingTexts || DEFAULT_TEXTS;
+  const DEFAULT_SETTINGS: BusinessSettings = {
+    brandName: 'Dulce Limon',
+    whatsappNumber: '5492615332771',
+    instagramUrl: 'https://www.instagram.com/dulcelimon____',
+    instagramUser: '@dulcelimon____',
+    address: 'Godoy Cruz, Mendoza, Argentina.',
+    deliveryNotice: 'Pedidos realizados con 48hs habiles de anticipacion.',
+  };
+  const settings = businessSettings || DEFAULT_SETTINGS;
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans overflow-x-hidden">
@@ -206,6 +219,7 @@ export default function App() {
         onToggleFitnessMode={() => setIsFitnessMode(!isFitnessMode)}
         onOpenStory={() => setIsStoryOpen(true)}
         onOpenAdmin={() => setIsAdminOpen(true)}
+        settings={settings}
       />
 
       {/* Main Core Viewport */}
@@ -239,6 +253,7 @@ export default function App() {
               onAddToCart={handleAddToCart}
               isFitnessOnly={isFitnessMode}
               onSetFitnessOnly={setIsFitnessMode}
+              settings={settings}
             />
           )}
         </div>
@@ -258,6 +273,7 @@ export default function App() {
             onClearCart={handleClearCart}
             onUpdateCartItemQty={handleUpdateCartItemQty}
             onUpdateCustomCakeQty={handleUpdateCustomCakeQty}
+            settings={settings}
           />
         </div>
 
@@ -313,16 +329,16 @@ export default function App() {
 
             <div className="flex flex-wrap md:justify-end gap-3.5">
               <a
-                href="https://www.instagram.com/dulcelimon____"
+                href={settings.instagramUrl || 'https://www.instagram.com/dulcelimon____'}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-1.5 rounded-xl bg-slate-900 border border-slate-800 px-3.5 py-2 text-xs font-semibold text-[#ff0063] hover:bg-slate-800 transition"
               >
                 <Instagram className="w-4 h-4" />
-                @dulcelimon____
+                {settings.instagramUser || '@dulcelimon____'}
               </a>
               <a
-                href="https://wa.me/5492615332771"
+                href={`https://wa.me/${settings.whatsappNumber}`}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-1.5 rounded-xl bg-emerald-950/40 border border-emerald-800 px-3.5 py-2 text-xs font-semibold text-emerald-400 hover:bg-emerald-950/80 transition"
@@ -420,7 +436,7 @@ export default function App() {
             {/* Fixed Footer */}
             <div className="p-5 sm:p-6 border-t border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row gap-3 shrink-0">
               <a
-                href="https://www.instagram.com/dulcelimon____"
+                href={settings.instagramUrl || 'https://www.instagram.com/dulcelimon____'}
                 target="_blank"
                 rel="noreferrer"
                 className="flex-1 flex items-center justify-center gap-2 rounded-xl border border-rose-200 bg-white py-2.5 text-xs font-semibold text-[#ff0063] hover:bg-rose-50 transition"
@@ -456,7 +472,7 @@ export default function App() {
       <button
         onClick={() => setIsAdminOpen(true)}
         className="fixed bottom-6 right-6 z-40 bg-slate-900 border border-slate-700 text-[#dfff3d] hover:bg-[#ff0063] hover:text-white hover:scale-105 active:scale-95 shadow-xl hover:shadow-2xl hover:shadow-rose-500/20 w-12 h-12 rounded-full flex items-center justify-center transition duration-300 cursor-pointer group"
-        title="Ingresar a la Administración del Catálogo (PIN: 1234)"
+        title="Ingresar a la administracion del catalogo"
         id="btn-floating-admin"
       >
         <span className="font-bold text-base select-none leading-none group-hover:hidden">🔑</span>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Product, CartItem } from '../types';
+import { Product, CartItem, BusinessSettings } from '../types';
 import { Heart, Plus, Check, Leaf, ShoppingBag, Info } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -7,9 +7,10 @@ interface ProductCardProps {
   key?: string | number;
   product: Product;
   onAddToCart: (item: Omit<CartItem, 'id'>) => void;
+  settings: BusinessSettings;
 }
 
-export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
+export default function ProductCard({ product, onAddToCart, settings }: ProductCardProps) {
   const [selectedSizeIndex, setSelectedSizeIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState(product.options ? product.options[0] : undefined);
   const [justAdded, setJustAdded] = useState(false);
@@ -207,7 +208,7 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
         {/* Action Button */}
         {product.onDemandOnly ? (
           <a
-            href={`https://wa.me/5492615332771?text=Hola%20Arlene%21%20Me%20interesa%20consultar%20por%20la%20Torta%20de%20Letras/N%C3%BAmeros%20${encodeURIComponent(product.name)}`}
+            href={`https://wa.me/${settings.whatsappNumber}?text=Hola%20Arlene%21%20Me%20interesa%20consultar%20por%20${encodeURIComponent(product.name)}`}
             target="_blank"
             rel="noreferrer"
             className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#ff0063] hover:bg-[#ff0063]/90 text-white font-bold py-2.5 text-xs transition uppercase tracking-wider cursor-pointer"

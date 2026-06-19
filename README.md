@@ -1,20 +1,91 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Dulce Limon
 
-# Run and deploy your AI Studio app
+Catalogo y gestor de pedidos para pasteleria artesanal. El cliente arma su pedido y el checkout abre WhatsApp con el resumen; el pago se coordina fuera del sistema.
 
-This contains everything you need to run your app locally.
+## Stack
 
-View your app in AI Studio: https://ai.studio/apps/8063d5df-f49e-40e3-bf1b-c2bdcf75a2a8
+- Frontend: React 19 + Vite + Tailwind CSS
+- Backend: Express + TypeScript
+- DB produccion: PostgreSQL via Prisma
+- Auth admin: email/password hasheado + JWT en cookie HTTP-only
+- Validacion backend: Zod
 
-## Run Locally
+## Desarrollo local
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run db:generate
+npm run dev
+```
 
+Si `DATABASE_URL` no esta configurada, el backend usa los JSON de `server/db/data` solo como fallback local. En produccion se debe usar PostgreSQL.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Variables de entorno
+
+Copiar `.env.example` a `.env` y configurar:
+
+```bash
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public"
+JWT_SECRET="un-secreto-largo-de-32-caracteres-minimo"
+ADMIN_EMAIL="admin@dulcelimon.com"
+ADMIN_PASSWORD="una-password-segura"
+ADMIN_NAME="Dulce Limon Admin"
+```
+
+Tambien se pueden configurar los datos publicos del negocio:
+
+```bash
+BUSINESS_WHATSAPP_NUMBER="5492615332771"
+BUSINESS_INSTAGRAM_URL="https://www.instagram.com/dulcelimon____"
+BUSINESS_INSTAGRAM_USER="@dulcelimon____"
+BUSINESS_ADDRESS="Godoy Cruz, Mendoza, Argentina."
+```
+
+## Migracion inicial a PostgreSQL
+
+1. Crear una base PostgreSQL en Supabase, Neon o Render.
+2. Configurar `DATABASE_URL`.
+3. Generar cliente Prisma:
+
+```bash
+npm run db:generate
+```
+
+4. Aplicar migraciones:
+
+```bash
+npm run db:deploy
+```
+
+5. Cargar datos iniciales desde los JSON seed:
+
+```bash
+npm run db:seed
+```
+
+El seed crea categorias, productos, textos landing, settings del negocio y el admin si `ADMIN_EMAIL` y `ADMIN_PASSWORD` estan configurados.
+
+### Nota Supabase Pooler
+
+Con Supabase Pooler puede ser necesario agregar parametros como:
+
+```bash
+?pgbouncer=true&connection_limit=1&pool_timeout=30&connect_timeout=15&sslmode=require
+```
+
+Si `prisma migrate deploy` se queda esperando con el pooler, aplicar `prisma/migrations/.../migration.sql` con una conexion directa o una sesion SQL confiable y registrar la migracion en `_prisma_migrations`.
+
+## QA
+
+```bash
+npm run lint
+npm run build
+npm run qa
+```
+
+## Notas de produccion pendientes
+
+- Subir imagenes a Cloudinary o Supabase Storage en lugar de guardar base64.
+- Agregar tests unitarios/integracion/E2E.
+- Migrar `package.json#prisma` a `prisma.config.ts` antes de Prisma 7.
+- Actualizar Node a `20.19+` o `22.12+`.

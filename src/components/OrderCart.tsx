@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { CartItem, CustomCakeOrder, MainOrderInfo } from '../types';
+﻿import React, { useState } from 'react';
+import { CartItem, CustomCakeOrder, BusinessSettings } from '../types';
 import { Trash2, MessageCircle, HelpCircle, ClipboardCheck, ShoppingBag, Truck, Gift, RefreshCw } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -11,6 +11,7 @@ interface OrderCartProps {
   onClearCart: () => void;
   onUpdateCartItemQty: (id: string, newQty: number) => void;
   onUpdateCustomCakeQty: (id: string, newQty: number) => void;
+  settings: BusinessSettings;
 }
 
 export default function OrderCart({
@@ -21,6 +22,7 @@ export default function OrderCart({
   onClearCart,
   onUpdateCartItemQty,
   onUpdateCustomCakeQty,
+  settings,
 }: OrderCartProps) {
   // Checkout Form specs
   const [customerName, setCustomerName] = useState('');
@@ -47,7 +49,7 @@ export default function OrderCart({
     setFormError('');
 
     if (!customerName.trim()) {
-      setFormError('Por favor, ingresá tu nombre para que Arlene sepa quién sos.');
+      setFormError('Por favor, ingresÃ¡ tu nombre para que Arlene sepa quiÃ©n sos.');
       return;
     }
     if (!deliveryDate) {
@@ -59,40 +61,40 @@ export default function OrderCart({
       return;
     }
     if (deliveryMethod === 'delivery' && !deliveryAddress.trim()) {
-      setFormError('Por favor, indicanos la dirección de entrega en Godoy Cruz o cercanías.');
+      setFormError('Por favor, indicanos la direcciÃ³n de entrega en Godoy Cruz o cercanÃ­as.');
       return;
     }
 
     // Build perfect text block
-    let message = `¡Hola Arlene! 🍋 Vengo de tu catálogo inteligente de *Dulce Limón* y quiero coordinar el siguiente pedido:\n\n`;
-    message += `👤 *Cliente:* ${customerName.trim()}\n`;
-    message += `📅 *Fecha:* ${deliveryDate}\n`;
-    message += `🕒 *Horario estimado:* ${deliveryTime}\n`;
-    message += `🛵 *Modalidad:* ${deliveryMethod === 'delivery' ? 'Envío a Domicilio' : 'Retiro por Local'}\n`;
+    let message = `Â¡Hola Arlene! ðŸ‹ Vengo de tu catÃ¡logo inteligente de *Dulce LimÃ³n* y quiero coordinar el siguiente pedido:\n\n`;
+    message += `ðŸ‘¤ *Cliente:* ${customerName.trim()}\n`;
+    message += `ðŸ“… *Fecha:* ${deliveryDate}\n`;
+    message += `ðŸ•’ *Horario estimado:* ${deliveryTime}\n`;
+    message += `ðŸ›µ *Modalidad:* ${deliveryMethod === 'delivery' ? 'EnvÃ­o a Domicilio' : 'Retiro por Local'}\n`;
     
     if (deliveryMethod === 'delivery') {
-      message += `📍 *Dirección:* ${deliveryAddress.trim()}\n`;
+      message += `ðŸ“ *DirecciÃ³n:* ${deliveryAddress.trim()}\n`;
     }
 
     if (orderNotes.trim()) {
-      message += `✍️ *Observaciones:* ${orderNotes.trim()}\n`;
+      message += `âœï¸ *Observaciones:* ${orderNotes.trim()}\n`;
     }
 
-    message += `\n🛒 *DETALLE DE MI PEDIDO:*\n`;
+    message += `\nðŸ›’ *DETALLE DE MI PEDIDO:*\n`;
     message += `=============================\n`;
 
     // Normal items representation
     cartItems.forEach((item) => {
-      const isFitLabel = item.isFitness ? ' [FITNESS 🌱]' : '';
+      const isFitLabel = item.isFitness ? ' [FITNESS ðŸŒ±]' : '';
       const optionLabel = item.selectedOption ? ` (${item.selectedOption})` : '';
       const sizeLabel = item.size ? ` - ${item.size}` : '';
-      message += `• ${item.quantity}x *${item.name}*${isFitLabel}${sizeLabel}${optionLabel}\n`;
+      message += `â€¢ ${item.quantity}x *${item.name}*${isFitLabel}${sizeLabel}${optionLabel}\n`;
       message += `  Subtotal: $${item.price.toLocaleString('es-AR')}\n\n`;
     });
 
     // Custom cakes representation
     customCakes.forEach((cake, idx) => {
-      message += `🎂 *Torta Personalizada #${idx + 1} (${cake.size.split(' ')[0]})*\n`;
+      message += `ðŸŽ‚ *Torta Personalizada #${idx + 1} (${cake.size.split(' ')[0]})*\n`;
       message += `   - Bizcochuelo: ${cake.bizcochuelo}\n`;
       message += `   - Rellenos: ${cake.fillings.join(' y ')}\n`;
       if (cake.additions.length > 0) {
@@ -106,13 +108,12 @@ export default function OrderCart({
     });
 
     message += `=============================\n`;
-    message += `💰 *TOTAL ESTIMADO:* $${totalCost.toLocaleString('es-AR')}\n\n`;
-    message += `¿Me confirmás el pedido para coordinar el medio de pago? ¡Muchísimas gracias! 😊🍰`;
+    message += `ðŸ’° *TOTAL ESTIMADO:* $${totalCost.toLocaleString('es-AR')}\n\n`;
+    message += `Â¿Me confirmÃ¡s el pedido para coordinar el medio de pago? Â¡MuchÃ­simas gracias! ðŸ˜ŠðŸ°`;
 
     // WhatsApp API redirect
-    // Phone number is +54 9 261 533-2771 which translates to 5492615332771
     const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/5492615332771?text=${encodedMessage}`;
+    const whatsappUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodedMessage}`;
 
     // Open WhatsApp directly
     window.open(whatsappUrl, '_blank');
@@ -134,13 +135,13 @@ export default function OrderCart({
       <div className="flex justify-between items-baseline border-b border-slate-100 pb-4">
         <div>
           <h2 className="font-serif text-2xl sm:text-3xl font-black text-slate-800 flex items-center gap-2">
-            📌 Mi Carrito de Pedido
+            ðŸ“Œ Mi Carrito de Pedido
             <span className="text-xs bg-[#ff0063] font-mono text-white px-2 py-0.5 rounded-full font-bold">
               {totalItems} items
             </span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
-            Los precios son estimativos en base a las medidas oficiales. El total se confirmará por chat.
+            Los precios son estimativos en base a las medidas oficiales. El total se confirmarÃ¡ por chat.
           </p>
         </div>
         
@@ -159,11 +160,11 @@ export default function OrderCart({
       {!hasItems ? (
         <div className="text-center py-12 px-4 rounded-2xl bg-slate-50/40 border border-dashed border-slate-200">
           <div className="w-16 h-16 rounded-full bg-rose-50 flex items-center justify-center mx-auto text-3xl mb-4">
-            😋
+            ðŸ˜‹
           </div>
-          <h3 className="font-serif text-lg font-bold text-slate-700">Tu carrito está esperando algo rico</h3>
+          <h3 className="font-serif text-lg font-bold text-slate-700">Tu carrito estÃ¡ esperando algo rico</h3>
           <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
-            Navegá por las variedades de tortas heladas, tartas tradicionales, la línea fitness o armá tu diseño de cumpleaños. ¡Sumalos con el botón "Agregar al Pedido"!
+            NavegÃ¡ por las variedades de tortas heladas, tartas tradicionales, la lÃ­nea fitness o armÃ¡ tu diseÃ±o de cumpleaÃ±os. Â¡Sumalos con el botÃ³n "Agregar al Pedido"!
           </p>
         </div>
       ) : (
@@ -172,7 +173,7 @@ export default function OrderCart({
           {/* Cart Item Column List */}
           <div className="lg:col-span-7 space-y-4">
             
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">Artículos Seleccionados:</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">ArtÃ­culos Seleccionados:</h3>
             
             <div className="space-y-3">
               {/* Standard selected items */}
@@ -193,8 +194,8 @@ export default function OrderCart({
                     </div>
                     
                     <div className="text-slate-500 font-mono text-[11px] flex flex-wrap gap-2">
-                      {item.size && <span>• Medida: {item.size}</span>}
-                      {item.selectedOption && <span>• Opción: {item.selectedOption}</span>}
+                      {item.size && <span>â€¢ Medida: {item.size}</span>}
+                      {item.selectedOption && <span>â€¢ OpciÃ³n: {item.selectedOption}</span>}
                     </div>
                   </div>
 
@@ -225,7 +226,7 @@ export default function OrderCart({
                         onClick={() => onRemoveItem(item.id)}
                         className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                       >
-                        ✕
+                        âœ•
                       </button>
                     </div>
                   </div>
@@ -241,18 +242,18 @@ export default function OrderCart({
                 >
                   <div className="space-y-1 min-w-0">
                     <span className="font-serif font-black text-rose-900 block text-sm">
-                      🎂 Torta Cumpleaños ({cake.size.split(' ')[0]})
+                      ðŸŽ‚ Torta CumpleaÃ±os ({cake.size.split(' ')[0]})
                     </span>
                     
                     <div className="text-slate-600 text-[11px] space-y-0.5 font-sans">
-                      <div>• Masa: {cake.bizcochuelo}</div>
-                      <div>• Rellenos: {cake.fillings.join(' y ')}</div>
+                      <div>â€¢ Masa: {cake.bizcochuelo}</div>
+                      <div>â€¢ Rellenos: {cake.fillings.join(' y ')}</div>
                       {cake.additions.length > 0 && (
-                        <div>• Toppings: {cake.additions.join(', ')}</div>
+                        <div>â€¢ Toppings: {cake.additions.join(', ')}</div>
                       )}
-                      <div>• Cobertura: {cake.decoracion}</div>
+                      <div>â€¢ Cobertura: {cake.decoracion}</div>
                       {cake.observaciones && (
-                        <div className="italic text-rose-700 font-medium">✏️ "{cake.observaciones}"</div>
+                        <div className="italic text-rose-700 font-medium">âœï¸ "{cake.observaciones}"</div>
                       )}
                     </div>
                   </div>
@@ -284,7 +285,7 @@ export default function OrderCart({
                         onClick={() => onRemoveCustomCake(cake.id)}
                         className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                       >
-                        ✕
+                        âœ•
                       </button>
                     </div>
                   </div>
@@ -295,9 +296,12 @@ export default function OrderCart({
             {/* Sumary and deliver constraints */}
             <div className="bg-yellow-500/10 border border-yellow-200/50 p-4 rounded-2xl flex gap-3 text-xs text-amber-900">
               <Truck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-              <div>
+              <div className="space-y-2">
                 <span className="font-bold block">Envíos en Godoy Cruz, Mendoza</span>
-                Coordinamos envíos personalizados de manera privada. Si preferís retirar en persona, te brindaremos la dirección al confirmar los detalles por WhatsApp.
+                <p>Coordinamos envíos personalizados de manera privada.</p>
+                <p>Tomamos pedidos del día hasta la 1:00 am.</p>
+                <p>Coordinación total por WhatsApp.</p>
+                <p>Si preferís retirar en persona, te brindaremos la dirección exacta una vez que confirmemos los detalles de tu compra.</p>
               </div>
             </div>
 
@@ -306,12 +310,12 @@ export default function OrderCart({
           {/* Form Checkout metadata column */}
           <form onSubmit={handleCheckout} className="lg:col-span-5 space-y-5 bg-slate-50 p-5 rounded-2xl border border-slate-100">
             <h3 className="font-serif text-lg font-black text-slate-800 pb-2 border-b border-slate-200">
-              Coordinación de Entrega
+              CoordinaciÃ³n de Entrega
             </h3>
 
             {formError && (
               <div className="bg-rose-50 text-rose-800 p-3 rounded-xl border border-rose-100 text-xs font-semibold">
-                ⚠️ {formError}
+                âš ï¸ {formError}
               </div>
             )}
 
@@ -322,7 +326,7 @@ export default function OrderCart({
                 id="customer-name"
                 name="customer-name"
                 type="text"
-                placeholder="Ej. Ana Belén Pérez"
+                placeholder="Ej. Ana BelÃ©n PÃ©rez"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 className="w-full text-xs rounded-xl bg-white border border-slate-200 py-2.5 px-3 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#ff0063]"
@@ -332,7 +336,7 @@ export default function OrderCart({
 
             {/* Delivery choice Toggles */}
             <div className="space-y-2">
-              <span className="text-xs font-bold text-slate-600 uppercase block">¿Cómo lo querés recibir?:</span>
+              <span className="text-xs font-bold text-slate-600 uppercase block">Â¿CÃ³mo lo querÃ©s recibir?:</span>
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -344,7 +348,7 @@ export default function OrderCart({
                   }`}
                   id="checkout-method-pickup"
                 >
-                  🏬 Retiro Local
+                  ðŸ¬ Retiro Local
                 </button>
                 <button
                   type="button"
@@ -356,7 +360,7 @@ export default function OrderCart({
                   }`}
                   id="checkout-method-delivery"
                 >
-                  🛵 Envío Domicilio
+                  ðŸ›µ EnvÃ­o Domicilio
                 </button>
               </div>
             </div>
@@ -364,12 +368,12 @@ export default function OrderCart({
             {/* Delivery address (if toggled) */}
             {deliveryMethod === 'delivery' && (
               <div className="space-y-1 relative">
-                <label htmlFor="delivery-address" className="text-xs font-bold text-slate-600 uppercase block">Dirección en Godoy Cruz:</label>
+                <label htmlFor="delivery-address" className="text-xs font-bold text-slate-600 uppercase block">DirecciÃ³n en Godoy Cruz:</label>
                 <input
                   id="delivery-address"
                   name="delivery-address"
                   type="text"
-                  placeholder="Calle, número, barrio o indicaciones"
+                  placeholder="Calle, nÃºmero, barrio o indicaciones"
                   value={deliveryAddress}
                   onChange={(e) => setDeliveryAddress(e.target.value)}
                   className="w-full text-xs rounded-xl bg-white border border-slate-200 py-2.5 px-3 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#ff0063]"
@@ -381,7 +385,7 @@ export default function OrderCart({
             {/* Date Picker & Time */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label htmlFor="delivery-date" className="text-xs font-bold text-slate-600 uppercase block">¿Qué día?:</label>
+                <label htmlFor="delivery-date" className="text-xs font-bold text-slate-600 uppercase block">Â¿QuÃ© dÃ­a?:</label>
                 <input
                   id="delivery-date"
                   name="delivery-date"
@@ -393,7 +397,7 @@ export default function OrderCart({
                 />
               </div>
               <div className="space-y-1">
-                <label htmlFor="delivery-time" className="text-xs font-bold text-slate-600 uppercase block">¿Qué hora?:</label>
+                <label htmlFor="delivery-time" className="text-xs font-bold text-slate-600 uppercase block">Â¿QuÃ© hora?:</label>
                 <input
                   id="delivery-time"
                   name="delivery-time"
@@ -415,7 +419,7 @@ export default function OrderCart({
                 name="checkout-notes"
                 value={orderNotes}
                 onChange={(e) => setOrderNotes(e.target.value)}
-                placeholder="Cualquier aclaración para Arlene (Ej. envolver para regalo, vela, etc.)"
+                placeholder="Cualquier aclaraciÃ³n para Arlene (Ej. envolver para regalo, vela, etc.)"
                 rows={2}
                 className="w-full text-xs rounded-xl bg-white border border-slate-200 p-2.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#ff0063]"
               />
@@ -441,7 +445,7 @@ export default function OrderCart({
               </button>
 
               <div className="text-[10px] text-slate-400 font-mono text-center">
-                Al presionar, se armará un mensaje automático con tu selección y abrirá WhatsApp para chatear con Arlene Lucero.
+                Al presionar, se armarÃ¡ un mensaje automÃ¡tico con tu selecciÃ³n y abrirÃ¡ WhatsApp para chatear con Arlene Lucero.
               </div>
             </div>
 
@@ -452,3 +456,4 @@ export default function OrderCart({
     </section>
   );
 }
+

@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String    @id
+  name        String
+  description String    @default("")
+  products    Product[]
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@map("categories")
+}
+
+model Product {
+  id              String   @id
+  name            String
+  description     String   @default("")
+  categoryId      String   @map("category_id")
+  isFitness       Boolean  @default(false) @map("is_fitness")
+  onDemandOnly    Boolean  @default(false) @map("on_demand_only")
+  sizes           Json?
+  prices          Json?
+  priceText       String?  @map("price_text")
+  image           String?
+  optionsLabel    String?  @map("options_label")
+  options         Json?
+  minimumQuantity Int?     @map("minimum_quantity")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@index([categoryId])
+  @@index([isFitness])
+  @@map("products")
+}
+
+model LandingTexts {
+  id                    String   @id @default("default")
+  tagline               String
+  titlePart1            String   @map("title_part_1")
+  titleArtesanal        String   @map("title_artesanal")
+  titlePart2            String   @map("title_part_2")
+  titleSaludable        String   @map("title_saludable")
+  titlePart3            String   @map("title_part_3")
+  heroSubtitle          String   @map("hero_subtitle")
+  heroWelcomeTitle      String   @map("hero_welcome_title")
+  heroWelcomeQuote      String   @map("hero_welcome_quote")
+  footerAboutText       String   @map("footer_about_text")
+  footerAddress         String   @map("footer_address")
+  footerDeliveryNotice  String   @map("footer_delivery_notice")
+  footerValuesTitle     String   @map("footer_values_title")
+  footerValue1          String   @map("footer_value_1")
+  footerValue2          String   @map("footer_value_2")
+  footerValue3          String   @map("footer_value_3")
+  footerValue4          String   @map("footer_value_4")
+  footerValue5          String   @map("footer_value_5")
+  footerArleneChannels  String   @map("footer_arlene_channels")
+  footerChannelsSubtitle String  @map("footer_channels_subtitle")
+  footerDreamText       String   @map("footer_dream_text")
+  storyTitle            String   @map("story_title")
+  storySubtitle         String   @map("story_subtitle")
+  storyParagraph1       String   @map("story_paragraph_1")
+  storyParagraph2       String   @map("story_paragraph_2")
+  storyParagraph3       String   @map("story_paragraph_3")
+  storyParagraph4       String   @map("story_paragraph_4")
+  createdAt             DateTime @default(now()) @map("created_at")
+  updatedAt             DateTime @updatedAt @map("updated_at")
+
+  @@map("landing_texts")
+}
+
+model BusinessSettings {
+  id             String   @id @default("default")
+  brandName      String   @default("Dulce Limon") @map("brand_name")
+  whatsappNumber String   @map("whatsapp_number")
+  instagramUrl   String?  @map("instagram_url")
+  instagramUser  String?  @map("instagram_user")
+  address        String?
+  deliveryNotice String?  @map("delivery_notice")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("business_settings")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  name         String?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("admin_users")
+}
+
+model Order {
+  id             String   @id @default(cuid())
+  customerName   String   @map("customer_name")
+  deliveryMethod String   @map("delivery_method")
+  deliveryAddress String? @map("delivery_address")
+  deliveryDate   String   @map("delivery_date")
+  deliveryTime   String   @map("delivery_time")
+  orderNotes     String?  @map("order_notes")
+  totalCost      Int      @map("total_cost")
+  payload        Json
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("orders")
+}
